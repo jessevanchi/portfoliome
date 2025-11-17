@@ -1,0 +1,729 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #000;
+  overflow-x: hidden;
+  color: #fff;
+  border-radius: 25px;
+  
+   
+}
+body::before {
+   background: linear-gradient(color-mix(in srgb, #000000, transparent 30%), color-mix(in srgb, #000000, transparent 30%)), url("IMG-20251028-WA0001.jpg") no-repeat center center/cover;
+  filter: blur(8px);
+   content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.mobile-wrapper{
+  max-width: 600px;
+border-radius: 25px;
+background-color: #000;
+}
+footer{
+  padding: 20px;
+  align-items: center;
+  text-align: center;
+  color: aliceblue;
+
+}
+
+/* Each full-screen section */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 25px;
+  transition: opacity 0.5s ease;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-image1 {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s ease;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s ease;
+}
+
+.hero-image:hover {
+  transform: scale(1.05);
+}
+
+/* Soft fade glow bottom overlay */
+.fade-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.8));
+}
+
+/* Profile info (top section text) */
+.info {
+  position: absolute;
+  bottom: 100px;
+  text-align: center;
+  width: 100%;
+  z-index: 2;
+  transition: opacity 0.8s ease;
+}
+
+.info h1 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.verified {
+  color: #4e9eff;
+  font-size: 1.1rem;
+}
+
+.info p {
+  opacity: 0.9;
+  margin-top: 5px;
+}
+
+.followers {
+  font-weight: 500;
+}
+
+.tagline {
+  font-style: italic;
+}
+
+/* Bottom section "More of me" */
+.bottom-info {
+  bottom: 80px;
+}
+
+/* Social icons overlay on image */
+.social-overlay {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 24px;
+  z-index: 3;
+}
+
+.social-overlay a {
+  font-size: 2rem;
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Target the icon inside each link */
+.social-overlay a i {
+  transition: inherit;
+}
+
+/* Brand Colors + Glow */
+.social-overlay a.instagram i {
+  color: #E1306C; /* Instagram pink */
+}
+.social-overlay a.instagram:hover i {
+  text-shadow: 0 0 20px #E1306C;
+  transform: scale(1.2);
+}
+
+.social-overlay a.snapchat i {
+  color: #FFFC00; /* Snapchat yellow */
+}
+.social-overlay a.snapchat:hover i {
+  text-shadow: 0 0 20px #FFFC00;
+  transform: scale(1.2);
+}
+
+.social-overlay a.tiktok i {
+  color: #69C9D0; /* TikTok cyan */
+}
+.social-overlay a.tiktok:hover i {
+  text-shadow: 0 0 20px #69C9D0;
+  transform: scale(1.2);
+}
+
+.social-overlay a.link i {
+  color: #AAAAAA; /* Neutral grey for links */
+}
+.social-overlay a.link:hover i {
+  text-shadow: 0 0 20px #FFFFFF;
+  transform: scale(1.2);
+}
+
+/* Scroll transition effect */
+.second {
+  opacity: 0;
+  transform: translateY(100px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+/* fadeIn animation */
+.fade-in {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+   z-index: 3; /* Move SECOND on top during scroll */
+}
+
+/* fadeOut animation for first section */
+.fade-out {
+  opacity: 0;
+  transform: scale(0.97);
+}
+/* Social icons at the top for second section */
+
+
+#section1 {
+  position: relative;
+  margin-top: 20px;  /* initial space before sticking */
+  z-index: 3;
+  transition: opacity 0.4s ease;
+}
+
+
+/* --- First Section Fade Glow --- */
+#section1 .fade-overlay {
+  height: 300px; /* increased from 200px for stronger fade */
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.95));
+}
+
+/* --- Add Space Between Sections --- */
+
+#section2 {
+  position: relative;
+  z-index: 1; /* Second section stays VISIBLE below */
+  opacity: 1;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  margin-bottom: 30px;
+  margin-top: -90px;
+  
+}
+
+/* --- Second Section Box Styling --- */
+#section2 .image-wrapper {
+  background: rgba(20, 20, 20, 0.9); /* dark translucent box */
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 1000px; /* optional, keeps box centered and contained */
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7); /* soft shadow */
+  overflow: hidden;
+}
+
+/* Adjust second section fade overlay if needed */
+#section2 .fade-overlay {
+  display: none; /* optional: remove fade inside second section */
+}
+
+/* Keep social icons at the top for second section */
+#section2 .social-overlay {
+  top: 40px;
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+
+/* Make images inside box respect border-radius */
+#section2 .image-wrapper img.hero-image {
+  border-radius: 15px; /* slightly smaller radius for image */
+  object-fit: cover;
+}
+/* --- Gallery Section --- */
+.gallery-section {
+  background: #111;
+  padding: 60px 20px;
+  color: #fff;
+}
+
+.gallery-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.gallery-wrapper h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.gallery-description {
+  font-size: 1rem;
+  margin-bottom: 30px;
+  opacity: 0.8;
+}
+
+/* Responsive grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+ 
+}
+
+/* Individual gallery item */
+/* Initial state for gallery items (hidden and shifted) */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  opacity: 0;
+  transform: translateX(-50px); /* start slightly left */
+}
+
+/* Alternate slide-in from right for even items */
+.gallery-item:nth-child(even) {
+  transform: translateX(50px); /* start slightly right */
+}
+
+/* Active class for animation */
+.gallery-item.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+#section3 {
+  margin-top: 5px; /* space between second section and gallery */
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.gallery-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  cursor: grab;
+}
+
+/* Small YouTube logo on top-right of each picture */
+.gallery-item .youtube-logo {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  max-width: 100px;
+  min-width: 100px;
+  min-height: 37px;
+  text-align: center;
+  border: 2px solid #fff;
+    background: #467cff;
+    color: #fff;
+     padding: 8px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+.gallery-item .youtube-logo:hover{
+   opacity: 1.85;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+     background: #021f64;
+     cursor: pointer;
+
+
+}
+
+/* --- Mobile Adjustments --- */
+@media screen and (max-width: 600px) {
+  .gallery-wrapper h2 {
+    font-size: 1.5rem;
+  }
+
+  .gallery-description {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr; /* single column on small screens */
+    gap: 15px;
+  }
+
+  .gallery-item .youtube-logo {
+    width: 25px;  /* smaller logo on phone */
+    height: 25px;
+    top: 5px;
+    right: 5px;
+  }
+}
+.profile-img {
+  animation: float 4s ease-in-out infinite;
+}
+
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+/* Full Page Loader */
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top,  rgb(0, 6, 22), rgb(59, 59, 59));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Circles spinning */
+.spinner {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  animation: rotate 0.8s linear infinite;
+}
+
+.spinner .circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.red { background: red;   top: 0; left: 50%; transform: translateX(-50%); }
+.yellow { background: yellow; bottom: 0; left: 50%; transform: translateX(-50%); }
+.blue { background: blue; left: 0; top: 50%; transform: translateY(-50%); }
+.white { background: white; right: 0; top: 50%; transform: translateY(-50%); }
+
+/* Lines that animate */
+.loading-lines {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.loading-lines .line {
+  width: 80px;
+  height: 8px;
+  background: linear-gradient(to right,  rgb(238, 241, 90), rgb(233, 218, 7));
+  border-radius: 20px;
+  animation: stretch 1.2s infinite ease-in-out;
+}
+.loading-lines p{
+  color: #542e80;
+}
+
+.line1 { animation-delay: 0s; }
+.line2 { animation-delay: 0.3s; }
+
+@keyframes stretch {
+  0%,100% { transform: scaleX(1); opacity: 0.7; }
+  50% { transform: scaleX(2); opacity: 1; }
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.ring-chart {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #ff5b5b 0% 30%,          /* HTML */
+        #5b9dff 30% 55%,         /* CSS */
+        #ffe45b 55% 75%,         /* JS */
+        #6dff5b 75% 90%,         /* Graphic Design */
+        #b55bff 90% 100%         /* Video Editing */
+    );
+
+    /* Creates the border-only ring */
+    -webkit-mask: radial-gradient(circle, transparent 61%, black 63%);
+    mask: radial-gradient(circle, transparent 61%, black 63%);
+
+    margin: 20px auto;
+}
+
+/* Legend */
+.legend {
+    width: 250px;
+    margin: 0 auto;
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+}
+
+.legend div {
+    margin: 5px 0;
+    display: flex;
+    align-items: center;
+}
+
+.box {
+    width: 15px;
+    height: 15px;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+/* Must match pie colors */
+.box.html { background: #ff5b5b; }
+.box.css { background: #5b9dff; }
+.box.js { background: #ffe45b; }
+.box.design { background: #6dff5b; }
+.box.video { background: #b55bff; }
+
+.services {
+    padding: 60px 20px;
+    text-align: center;
+    font-family: "Poppins", sans-serif;
+    z-index: 3;
+    position: relative;
+}
+
+.section-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.service-box {
+    background: #ffffff;
+    padding: 30px 20px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.service-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.service-box i {
+    font-size: 40px;
+    color: #467cff;
+    margin-bottom: 15px;
+  
+}
+
+.service-box h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.service-box p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.projects {
+    padding: 60px 20px;
+    font-family: "Poppins", sans-serif;
+    z-index: 3;
+    position: relative;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.category {
+    font-size: 24px;
+    margin: 40px 0 20px;
+    color: #333;
+    font-weight: 600;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.service-box h3{
+  color: #000;
+}
+
+.project-card {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+.project-card img,
+.project-card iframe {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+}
+
+.project-content {
+    padding: 20px;
+}
+
+.project-content h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.project-content p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.tech {
+    display: block;
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+
+.btn.live {
+    background: #467cff;
+    color: #fff;
+}
+
+.btn.code {
+    background: #ddd;
+    color: #000;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* Video card style */
+.video-card iframe {
+    height: 200px;
+}
+.btn.whatsapp {
+    background: #25D366; /* WhatsApp green */
+    color: white;
+    padding: 10px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.btn.whatsapp:hover {
+    opacity: 0.9;
+}
+
+.btn.whatsapp i {
+    font-size: 18px;
+}
+/* MOBILE LAYOUT */
+@media (max-width: 768px) {
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 column for top item */
+    gap: 10px;
+  }
+
+  .gallery-item:nth-child(1) {
+    grid-column: span 1; /* full width */
+  }
+
+  /* Put two images on the same row */
+  .gallery-item:nth-child(2),
+  .gallery-item:nth-child(3) {
+    width: 100%;
+  }
+
+  /* Create two columns only for items 2 & 3 */
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Wrap second and third items into a 2-column row */
+  .gallery-item:nth-child(2),
+  .gallery-item:nth-child(3) {
+    grid-column: span 1;
+  }
+
+  .gallery-grid {
+    grid-template-areas:
+      "one"
+      "two three";
+  }
+
+  .gallery-item:nth-child(1) { grid-area: one; }
+  .gallery-item:nth-child(2) { grid-area: two; }
+  .gallery-item:nth-child(3) { grid-area: three; }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "one one"
+      "two three";
+  }
+}
+
+
+
